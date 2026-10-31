@@ -28,11 +28,12 @@ The data is being stored in data/ directory in the root directory of the project
 2. Change into the project directory: `cd FINANCIAL_KG`
 3. Create a `.env` file in the root directory with the following content (or copy the `.env.example` file and rename it to `.env`):
 ```
-COMPANIES=GOOGL,AAPL,MSFT
+TICKERS=GOOGL,AAPL,MSFT
 
 QUICK_CONNECT_MG_HOST=memgraph # docker deployment
 QUICK_CONNECT_MG_PORT=7687     # docker deployment
 ```
+If `TICKERS` is not set, ingestion falls back to a CSV source (default: `data/nasdaq_screener_1721725526813.csv`, configurable via `TICKERS_CSV`).
 4. Run docker-compose: `docker-compose up -d`
 
 ## Usage

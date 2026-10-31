@@ -74,11 +74,13 @@ class DataUploader:
     def upload_ticker_data(self):
         data = pd.read_csv(self.file_path / "ticker_info.csv").replace({np.nan: None})
         for _, row in data.iterrows():
-            try:
-                ticker = Ticker(**row.to_dict())
-                ticker.save(self.memgraph)
-            except Exception as e:
-                logger.error(f"Error uploading ticker {row['ticker']}: {e}")
+            row_data = row.to_dict()
+            self._load_or_create_unique_node(
+                Ticker,
+                "ticker",
+                row_data,
+                "ticker",
+            )
         logger.info("Uploaded ticker data")
 
     def upload_insider_holder_data(self):
